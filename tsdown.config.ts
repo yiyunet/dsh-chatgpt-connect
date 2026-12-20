@@ -61,6 +61,7 @@ export default [
         '@deepseek-ai/dsh-llm',
         '@deepseek-ai/dsh-llm-pi-ai',
         '@deepseek-ai/dsh-session',
+        '@deepseek-ai/dsh-session-store',
         '@deepseek-ai/dsh-settings',
         '@deepseek-ai/dsh-tools',
         '@deepseek-ai/dsh-web',

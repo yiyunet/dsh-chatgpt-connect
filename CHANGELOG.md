@@ -16,9 +16,12 @@ The plugin loads again on DSH `0.3.0-rc.4`, where its entry module failed to imp
   hosts keep their own copy), fall back to `@deepseek-ai/dsh-session-store` where that subpath is
   gone, so one build serves both.
 - **Host resolution.** DSH's linked-plugin resolver only maps packages declared in `peerDependencies`;
-  `@deepseek-ai/dsh-session-store` is added as an optional peer with range `>=0.3.0-rc.1`, so the
-  `0.3.x` host resolves it from its own installation instead of the plugin's `node_modules`. Optional
-  peers are exempt from the mandatory-peer range policy check.
+  `@deepseek-ai/dsh-session-store` is added as an optional peer with range
+  `>=0.1.7-rc.1 <0.3.0 || >=0.3.0-rc.4`, so the `0.3.x` host resolves it from its own installation
+  instead of the plugin's `node_modules`. The `>=0.1.7-rc.1 <0.3.0` arm keeps the old hosts' peer
+  gate satisfied; the `>=0.3.0-rc.4` arm is the only pre-release range npm/pnpm can resolve, because
+  every published `dsh-session-store` version is a pre-release. Optional peers are exempt from the
+  mandatory-peer range policy check.
 - **Known gap:** the compatibility host list is unchanged; declaring DSH `0.3.0-rc.4` as verified
   needs the full host matrix.
 

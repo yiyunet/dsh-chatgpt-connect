@@ -10,7 +10,8 @@ import { taskFailure } from './adaptive-task-store.ts'
  * `@deepseek-ai/dsh-session/surface`, while DSH 0.3.x removed that subpath and
  * exports the same function from the new `@deepseek-ai/dsh-session-store`
  * package. Both spellings coexist in the wild, so resolve at runtime instead of
- * a static import that breaks the whole plugin entry on the other host.
+ * a static import that breaks the whole plugin entry on the other host. The
+ * 0.2.x subpath is tried first so an older host keeps using its own copy.
  */
 interface SurfaceReplacement {
   readonly seq: number
@@ -25,7 +26,7 @@ type FoldSurface = (events: readonly SessionEvent[]) => {
 
 async function importFoldSurface(): Promise<FoldSurface> {
   const errors: string[] = []
-  for (const specifier of ['@deepseek-ai/dsh-session-store', '@deepseek-ai/dsh-session/surface']) {
+  for (const specifier of ['@deepseek-ai/dsh-session/surface', '@deepseek-ai/dsh-session-store']) {
     try {
       const loaded = await import(/* @vite-ignore */ specifier) as { foldSurface?: FoldSurface }
       if (typeof loaded.foldSurface === 'function') return loaded.foldSurface

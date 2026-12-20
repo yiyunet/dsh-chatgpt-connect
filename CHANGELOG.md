@@ -12,11 +12,13 @@ The plugin loads again on DSH `0.3.0-rc.4`, where its entry module failed to imp
   `foldSurface` into the new `@deepseek-ai/dsh-session-store` package. The static import in
   `adaptive-task-checkpoint` made the whole entry fail with `ERR_PACKAGE_PATH_NOT_EXPORTED`; the host
   logged `llm-openai-codex (dsh-chatgpt-connect): failed to import` and left the plugin unloaded.
-- **Fix.** `foldSurface` is resolved at runtime: try `@deepseek-ai/dsh-session-store` first, fall back
-  to `@deepseek-ai/dsh-session/surface` for the older host line, so one build serves both.
+- **Fix.** `foldSurface` is resolved at runtime: try `@deepseek-ai/dsh-session/surface` first (0.2.x
+  hosts keep their own copy), fall back to `@deepseek-ai/dsh-session-store` where that subpath is
+  gone, so one build serves both.
 - **Host resolution.** DSH's linked-plugin resolver only maps packages declared in `peerDependencies`;
-  `@deepseek-ai/dsh-session-store` is added as an optional peer so the `0.3.x` host resolves it from
-  its own installation instead of the plugin's `node_modules`.
+  `@deepseek-ai/dsh-session-store` is added as an optional peer with range `>=0.3.0-rc.1`, so the
+  `0.3.x` host resolves it from its own installation instead of the plugin's `node_modules`. Optional
+  peers are exempt from the mandatory-peer range policy check.
 - **Known gap:** the compatibility host list is unchanged; declaring DSH `0.3.0-rc.4` as verified
   needs the full host matrix.
 

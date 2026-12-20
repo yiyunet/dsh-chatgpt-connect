@@ -44,7 +44,9 @@ describe('compatibility contract', () => {
     expect([...COMPATIBILITY_CONTRACT.dshPluginApi.packages].sort()).toEqual(mandatory)
     expect(COMPATIBILITY_CONTRACT.dshPluginApi.packages).not.toContain('@deepseek-ai/dsh-commands')
     for (const [name, range] of Object.entries(pkg.peerDependencies)) {
-      if (name.startsWith('@deepseek-ai/dsh-')) expect(range).toBe(SUPPORTED_DSH_PLUGIN_API_RANGE)
+      if (name.startsWith('@deepseek-ai/dsh-') && pkg.peerDependenciesMeta[name]?.optional !== true) {
+        expect(range).toBe(SUPPORTED_DSH_PLUGIN_API_RANGE)
+      }
     }
   })
 

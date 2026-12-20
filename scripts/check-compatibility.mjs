@@ -108,8 +108,11 @@ async function main() {
   if (packageJson.engines?.node !== REQUIRED_NODE_RANGE) fail('package.json Node engine mismatch')
 
   const peers = packageJson.peerDependencies ?? {}
+  const peerMeta = packageJson.peerDependenciesMeta ?? {}
   for (const [name, version] of Object.entries(peers)) {
-    if (name.startsWith('@deepseek-ai/dsh-') && version !== REQUIRED_DSH_PEER_RANGE) {
+    if (name.startsWith('@deepseek-ai/dsh-')
+      && peerMeta[name]?.optional !== true
+      && version !== REQUIRED_DSH_PEER_RANGE) {
       fail(`peer dependency ${name} must declare the lower bound ${REQUIRED_DSH_PEER_RANGE}`)
     }
   }

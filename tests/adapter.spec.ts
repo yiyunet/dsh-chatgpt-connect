@@ -19,12 +19,12 @@ import { OPENAI_CODEX_PROVIDER } from '../src/store.ts'
 import { Config } from '../src/index.ts'
 
 describe('OpenAI Codex rc.2 adapter profile', () => {
-  it.each(['gpt-6.1-sol', 'gpt-6-sol', 'gpt-6-luna'])('adds missing %s without duplicating or overwriting native metadata', id => {
+  it.each(['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6.1-sol', 'gpt-6-sol', 'gpt-6-luna'])('adds missing %s without duplicating or overwriting native metadata', id => {
     const provider = openaiCodexProvider()
     const baseline = provider.getModels().filter(model => model.id !== id)
     const patched = withOpenAICodexModels({ ...provider, getModels: () => baseline })
     const fallback = patched.getModels().find(model => model.id === id)!
-    expect(fallback).toMatchObject({ id, contextWindow: id === 'gpt-6.1-sol' ? 500_000 : 272_000, maxTokens: 128_000,
+    expect(fallback).toMatchObject({ id, contextWindow: id === 'gpt-6.1-sol' || id === 'gpt-6.2-sol' ? 500_000 : 272_000, maxTokens: 128_000,
       provider: OPENAI_CODEX_PROVIDER, api: 'openai-codex-responses', input: ['text', 'image'],
       cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } })
     const native = { ...fallback, name: 'Native model', contextWindow: 300_000, maxTokens: 64_000,
@@ -34,7 +34,7 @@ describe('OpenAI Codex rc.2 adapter profile', () => {
     expect(result.filter(model => model.id === id)).toEqual([{ ...native,
       thinkingLevelMap: { off: null, minimal: null, xhigh: 'xhigh', max: 'max' } }])
     expect(native.thinkingLevelMap).toEqual({ minimal: 'minimal' })
-    for (const old of baseline.filter(model => model.id !== OPENAI_CODEX_ASTRA_MODEL_ID && !['gpt-6.1-sol', 'gpt-6-sol', 'gpt-6-luna'].includes(model.id))) {
+    for (const old of baseline.filter(model => model.id !== OPENAI_CODEX_ASTRA_MODEL_ID && !['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6.1-sol', 'gpt-6-sol', 'gpt-6-luna'].includes(model.id))) {
       expect(result.find(model => model.id === old.id)).toBe(old)
     }
   })

@@ -4,6 +4,20 @@ Only versions published from this fork are listed here. Upstream releases under 
 previous package name `dsh-codex-connect` are historical records and remain in
 [INSTALL.md](INSTALL.md) and `docs/release-notes/`; they are not this package.
 
+## 0.3.7 — 2026-12-21
+
+Adds the GPT-6.3-Astra manual catalog entry, together with the GPT-6.2 entries this fork
+had not picked up yet.
+
+- **Catalog.** `gpt-6.3-astra` (GPT-6.3-Astra, 272,000 default / 872,000 max context),
+  `gpt-6.2-sol` (GPT-6.2-Sol, 500,000 default) and `gpt-6.2-astra` (GPT-6.2-Astra, 272,000
+  default) join the manual list in `withOpenAICodexModels`; native provider metadata still
+  wins. Ported from upstream `30ea4d7` (#488) and the GPT-6.2 catalog part of `ada191aa` (#459).
+- **Provenance.** `src/model-contract.ts` pins the GPT-6.2 and GPT-6.3-Astra Codex client
+  context-limit sources; all three models remain capped at 872,000 tokens locally.
+- **Unchanged scope.** Selecting these entries does not grant account access and does not
+  enable audio, Ultra, Persistent or Ultrafast; live account access is unverified.
+
 ## 0.3.6 — 2026-12-20
 
 The plugin loads again on DSH `0.3.0-rc.4`, where its entry module failed to import.
